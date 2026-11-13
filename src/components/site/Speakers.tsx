@@ -22,29 +22,25 @@ type Look = {
 
 const TOPIC_LOOKS: Record<'ai' | 'influence' | 'tunisia', Look> = {
   ai: {
-    outline: '#dc0029',
-    shadow: 'shadow-[6px_6px_0_0_#dc0029] hover:shadow-[10px_10px_0_0_#dc0029]',
+    outline: '#eb0028',
+    shadow: 'shadow-[6px_6px_0_0_#eb0028] hover:shadow-[10px_10px_0_0_#eb0028]',
     accent: 'text-ted',
   },
   influence: {
-    outline: '#beff3e',
-    shadow: 'shadow-[6px_6px_0_0_#beff3e] hover:shadow-[10px_10px_0_0_#beff3e]',
-    accent: 'text-volt',
+    outline: '#ffffff',
+    shadow: 'shadow-[6px_6px_0_0_#eb0028] hover:shadow-[10px_10px_0_0_#eb0028]',
+    accent: 'text-ted',
   },
   // Made in Tunisia — the flag's red & white
   tunisia: {
     outline: '#ffffff',
-    shadow: 'shadow-[6px_6px_0_0_#dc0029] hover:shadow-[10px_10px_0_0_#dc0029]',
+    shadow: 'shadow-[6px_6px_0_0_#eb0028] hover:shadow-[10px_10px_0_0_#eb0028]',
     accent: 'text-white',
   },
 }
 
-/** Moderators — black + green. */
-const MODERATOR_LOOK: Look = {
-  outline: '#beff3e',
-  shadow: 'shadow-[6px_6px_0_0_#beff3e] hover:shadow-[10px_10px_0_0_#beff3e]',
-  accent: 'text-volt',
-}
+/** Moderators — the same card as the speakers: red offset shadow. */
+const MODERATOR_LOOK: Look = TOPIC_LOOKS.ai
 
 /** Black & white + a 3px outline following the cut-out's shape. */
 const photoFilter = (c: string) =>
@@ -76,7 +72,7 @@ function PersonCard({ name, role, photo, look }: { name: string; role: string; p
         )}
       </div>
       <div className="border-t-2 border-white/10 bg-ink px-4 py-3 font-mono tracking-[0.14em] uppercase">
-        <p className="truncate text-[0.6875rem] text-cream sm:text-xs">{name}</p>
+        <p className="truncate text-[0.6875rem] text-white sm:text-xs">{name}</p>
         <p className={cn('mt-1 truncate text-[0.625rem] sm:text-[0.6875rem]', look.accent)}>{role}</p>
       </div>
     </article>
@@ -158,7 +154,7 @@ export function Speakers() {
   )
 
   return (
-    <section ref={root} id="speakers" className="relative isolate overflow-hidden bg-cream py-24 text-ink sm:py-32">
+    <section ref={root} id="speakers" className="relative isolate overflow-hidden bg-white py-24 text-ink sm:py-32">
       <Container>
         <div className="relative">
           {/* Large screens: sits in the section's top-right corner (flush with the viewport edge)
@@ -191,7 +187,7 @@ export function Speakers() {
               <button
                 type="button"
                 onClick={() => goRef.current(1)}
-                className="inline-flex h-12 items-center gap-3 bg-ink px-5 font-mono text-xs tracking-[0.18em] text-cream uppercase shadow-[4px_4px_0_0_#dc0029] transition-transform hover:-translate-y-0.5 sm:px-6 sm:text-sm"
+                className="inline-flex h-12 items-center gap-3 bg-ink px-5 font-mono text-xs tracking-[0.18em] text-white uppercase shadow-[4px_4px_0_0_#eb0028] transition-transform hover:-translate-y-0.5 sm:px-6 sm:text-sm"
               >
                 Next topic <ArrowRight className="size-4" aria-hidden="true" />
               </button>

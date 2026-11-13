@@ -104,7 +104,7 @@ function jagTile(side: 'left' | 'right', seed: number) {
   for (let y = 3; y < H; y += 3) d += ` L${xAt(1 + rand() * 6).toFixed(1)} ${y}`
   d += ` L${xAt(3)} ${H} L${xAt(0)} ${H} Z`
   return `url("data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}'><path d='${d}' fill='#fdf6da'/></svg>`,
+    `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}'><path d='${d}' fill='#ffffff'/></svg>`,
   )}")`
 }
 const JAG_RIGHT = jagTile('right', 7)
@@ -215,8 +215,8 @@ export function Register() {
       <Container>
         <div className="relative">
           <HatchedBand />
-          <p data-reveal className="font-mono text-base tracking-[0.18em] text-muted-ink sm:text-lg">{'//BE IN THE ROOM'}</p>
-          <SplitHeadline first="Catch the" second="next wave." className="mt-6" firstClassName="text-bone" />
+          <p data-reveal className="font-mono text-base tracking-[0.18em] text-white/60 sm:text-lg">{'//BE IN THE ROOM'}</p>
+          <SplitHeadline first="Catch the" second="next wave." className="mt-6" firstClassName="text-white" />
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-12 pr-2.5 pb-2.5 sm:pt-14">
@@ -231,7 +231,7 @@ export function Register() {
                   style={{ backgroundImage: JAG_RIGHT }}
                   aria-hidden="true"
                 />
-                <div className="relative flex h-full flex-col gap-7 overflow-hidden bg-cream p-7 sm:p-9 lg:p-11">
+                <div className="relative flex h-full flex-col gap-7 overflow-hidden bg-white p-7 sm:p-9 lg:p-11">
                   {/* Stamp, slapped on near the corner — partly off the paper */}
                   <Stamp className="absolute hidden -rotate-[14deg] text-ted mix-blend-multiply sm:-top-7 sm:right-3 sm:block sm:w-40 md:hidden lg:-top-10 lg:block lg:right-6 lg:w-52" />
                   <Logo size="md" tone="light" className="self-start" />
@@ -249,7 +249,7 @@ export function Register() {
                   </div>
                   <a
                     href="#contact"
-                    className="ticket-tear inline-flex h-13 items-center gap-3 self-start bg-ink px-6 font-mono text-xs tracking-[0.18em] text-cream uppercase shadow-[5px_5px_0_0_#dc0029] sm:px-7 sm:text-sm"
+                    className="ticket-tear inline-flex h-13 items-center gap-3 self-start bg-ink px-6 font-mono text-xs tracking-[0.18em] text-white uppercase shadow-[5px_5px_0_0_#eb0028] sm:px-7 sm:text-sm"
                   >
                     Get your ticket <ArrowRight className="size-4" aria-hidden="true" />
                   </a>
@@ -258,10 +258,10 @@ export function Register() {
             </div>
 
             {/* ── Stub ── */}
-            <div className="relative flex flex-col bg-cream p-7 pt-9 shadow-[10px_10px_0_0_#dc0029] sm:p-9 sm:pt-11 md:pt-9 md:pl-11 lg:py-11 lg:pr-10 lg:pl-12">
+            <div className="relative flex flex-col bg-white p-7 pt-9 shadow-[10px_10px_0_0_#eb0028] sm:p-9 sm:pt-11 md:pt-9 md:pl-11 lg:py-11 lg:pr-10 lg:pl-12">
               {/* Perforation: thick red dashes (horizontal when stacked, vertical side by side) */}
               <span
-                className="absolute inset-x-0 top-0 h-1 bg-[repeating-linear-gradient(to_right,#dc0029_0_12px,transparent_12px_22px)] md:inset-x-auto md:inset-y-0 md:left-0 md:h-auto md:w-1 md:bg-[repeating-linear-gradient(to_bottom,#dc0029_0_12px,transparent_12px_22px)]"
+                className="absolute inset-x-0 top-0 h-1 bg-[repeating-linear-gradient(to_right,#eb0028_0_12px,transparent_12px_22px)] md:inset-x-auto md:inset-y-0 md:left-0 md:h-auto md:w-1 md:bg-[repeating-linear-gradient(to_bottom,#eb0028_0_12px,transparent_12px_22px)]"
                 aria-hidden="true"
               />
               <span

@@ -8,7 +8,7 @@ const HATCH_W = 38
 const HATCH = 22
 /** Seamless tile: the main diagonal plus its two neighbours so the corners join cleanly. */
 const HATCH_TILE = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' width='${HATCH_W}' height='${HATCH}'><path d='M${-HATCH_W} ${2 * HATCH}L${2 * HATCH_W} ${-HATCH}M0 ${2 * HATCH}L${3 * HATCH_W} ${-HATCH}M${-2 * HATCH_W} ${2 * HATCH}L${HATCH_W} ${-HATCH}' stroke='#dc0029' stroke-width='2'/></svg>`,
+  `<svg xmlns='http://www.w3.org/2000/svg' width='${HATCH_W}' height='${HATCH}'><path d='M${-HATCH_W} ${2 * HATCH}L${2 * HATCH_W} ${-HATCH}M0 ${2 * HATCH}L${3 * HATCH_W} ${-HATCH}M${-2 * HATCH_W} ${2 * HATCH}L${HATCH_W} ${-HATCH}' stroke='#eb0028' stroke-width='2'/></svg>`,
 )}")`
 
 /**

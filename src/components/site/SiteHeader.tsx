@@ -60,7 +60,7 @@ export function SiteHeader() {
             e.preventDefault()
             scrollToSection('register')
           }}
-          className="nav-item inline-flex h-10 items-center gap-2.5 bg-ted px-5 font-mono text-xs tracking-[0.18em] text-cream uppercase transition-colors hover:bg-ted-deep"
+          className="nav-item inline-flex h-10 items-center gap-2.5 bg-ted px-5 font-mono text-xs tracking-[0.18em] text-white uppercase transition-colors hover:bg-white hover:text-ted"
         >
           Register <ArrowRight className="size-3.5" aria-hidden="true" />
         </a>

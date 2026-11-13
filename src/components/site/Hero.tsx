@@ -9,7 +9,7 @@ import { Container, Sticker } from './primitives'
  * Hero = painted wave artwork + "WAVE OF CHANGE." headline.
  *
  * Two compositions of the artwork (wide 16:9 and tall portrait) keep the red
- * space inside the cream loop clear and centred, so the headline always sits
+ * space inside the white loop clear and centred, so the headline always sits
  * inside the loop. The rough "brushed" edge filter is on from the first frame,
  * so strokes look the same while they are being painted as when finished.
  *
@@ -20,19 +20,18 @@ import { Container, Sticker } from './primitives'
 type Stroke = { d: string; color: string; width: number }
 
 const LANDSCAPE_STROKES: Stroke[] = [
-  // cream loop — opens to the right, frames the headline
-  { d: 'M 1720 250 C 1450 150 1100 105 800 118 C 520 130 330 220 315 380 C 300 540 470 640 760 655 C 1050 670 1300 640 1720 760', color: '#fdf6da', width: 100 },
+  // white loop — opens to the right, frames the headline
+  { d: 'M 1720 250 C 1450 150 1100 105 800 118 C 520 130 330 220 315 380 C 300 540 470 640 760 655 C 1050 670 1300 640 1720 760', color: '#ffffff', width: 100 },
   // black ribbon — over the top, round the right side, then low across the bottom
   { d: 'M -120 300 C 150 170 420 60 760 40 C 1100 20 1420 60 1500 200 C 1580 340 1500 520 1300 640 C 1100 760 600 860 -120 900', color: '#000', width: 92 },
-  // volt arc
-  { d: 'M -120 770 C 300 690 650 665 900 668 C 1150 671 1400 720 1720 800', color: '#beff3e', width: 96 },
+  // second white stroke — as thick as the loop; in from the left edge, curling down off the bottom across the black ribbon
+  { d: 'M -90 470 C 0 425 80 440 132 500 C 185 562 205 652 200 760 C 197 830 191 885 186 960', color: '#ffffff', width: 88 },
 ]
 
 const PORTRAIT_STROKES: Stroke[] = [
-  { d: 'M 470 200 C 360 150 200 140 110 180 C 20 220 -5 330 20 450 C 45 570 150 640 260 640 C 340 640 420 610 470 580', color: '#fdf6da', width: 50 },
+  { d: 'M 470 200 C 360 150 200 140 110 180 C 20 220 -5 330 20 450 C 45 570 150 640 260 640 C 340 640 420 610 470 580', color: '#ffffff', width: 50 },
   { d: 'M -60 190 C 80 112 250 84 470 140', color: '#000', width: 46 },
   { d: 'M 470 520 C 380 640 220 730 -60 780', color: '#000', width: 46 },
-  { d: 'M -60 724 C 100 684 260 684 470 739', color: '#beff3e', width: 48 },
 ]
 
 function Artwork({ variant }: { variant: 'landscape' | 'portrait' }) {
@@ -83,7 +82,7 @@ export function Hero({ ready }: { ready: boolean }) {
             window.matchMedia('(max-aspect-ratio: 4/5)').matches ? '.art-portrait' : '.art-landscape',
           )!
           const strokes = gsap.utils.toArray<SVGPathElement>('.art-stroke', visibleArt)
-          const [cream, ...ribbons] = strokes
+          const [loop, ...ribbons] = strokes
 
           // Round caps would show as dots at zero length: keep every stroke hidden
           // until its own brush touches the canvas.
@@ -96,11 +95,11 @@ export function Hero({ ready }: { ready: boolean }) {
 
           // 1 · Paint — strokes overlap like one quick hand at work
           t.addLabel('paint', 0)
-          paint(cream, 'paint', 1)
+          paint(loop, 'paint', 1)
           ribbons.forEach((el, i) => paint(el, `paint+=${0.2 + i * 0.18}`, 0.9))
           // Strokes of the other composition (hidden by CSS) are simply shown,
           // so rotating a phone never reveals an empty canvas.
-          t.set(allStrokes.filter((s) => !strokes.includes(s)), { autoAlpha: 1 }, 'paint')
+          t.set(allStrokes.filter((s) => !visibleArt.contains(s)), { autoAlpha: 1 }, 'paint')
 
           // 2 · Headline — each line wiped on like a brush pass (edges stay rough via the filter)
           t.addLabel('type', 'paint+=0.8')
@@ -166,7 +165,7 @@ export function Hero({ ready }: { ready: boolean }) {
         </filter>
       </svg>
 
-      {/* Headline — centred inside the cream loop */}
+      {/* Headline — centred inside the white loop */}
       <div className="absolute inset-x-0 top-[47%] -translate-y-1/2 sm:top-[44%]">
         <Container className="text-center">
           <div className="relative mx-auto w-fit">
@@ -174,11 +173,11 @@ export function Hero({ ready }: { ready: boolean }) {
               id="hero-title"
               className="text-[clamp(3.6rem,10.5vw,10rem)] leading-[0.86] font-bold tracking-[-0.05em] uppercase [filter:url(#hero-rough-type)] [@media(max-aspect-ratio:4/5)]:text-[min(17vw,5.5rem)]"
             >
-              <span className="hero-line block text-cream">Wave of</span>
+              <span className="hero-line block text-white">Wave of</span>
               <span className="hero-line block text-ink">Change.</span>
             </h1>
             {/* Signature line — echoes the section labels and the logo lockup */}
-            <p className="hero-tag mt-2.5 text-right font-wordmark text-base leading-none font-light tracking-[-0.01em] whitespace-nowrap text-cream sm:mt-3.5 sm:text-2xl">
+            <p className="hero-tag mt-2.5 text-right font-wordmark text-base leading-none font-light tracking-[-0.01em] whitespace-nowrap text-white sm:mt-3.5 sm:text-2xl">
               By Hadramout Street
             </p>
           </div>
@@ -193,15 +192,15 @@ export function Hero({ ready }: { ready: boolean }) {
       </Sticker>
 
       <p
-        className="hero-sticker absolute right-[4%] bottom-[29%] border-2 border-ink bg-cream px-4 py-2 text-[clamp(1rem,2.2vw,1.5rem)] tracking-[-0.02em] text-ink shadow-[5px_5px_0_0_#000] [@media(max-aspect-ratio:4/5)_and_(max-height:720px)]:hidden [@media(min-aspect-ratio:801/1000)]:top-[24%] [@media(min-aspect-ratio:801/1000)]:right-[5%] [@media(min-aspect-ratio:801/1000)]:bottom-auto"
+        className="hero-sticker absolute right-[4%] bottom-[29%] border-2 border-ink bg-white px-4 py-2 text-[clamp(1rem,2.2vw,1.5rem)] tracking-[-0.02em] text-ink shadow-[5px_5px_0_0_#000] [@media(max-aspect-ratio:4/5)_and_(max-height:720px)]:hidden [@media(min-aspect-ratio:801/1000)]:top-[24%] [@media(min-aspect-ratio:801/1000)]:right-[5%] [@media(min-aspect-ratio:801/1000)]:bottom-auto"
         style={{ rotate: '6deg' }}
         aria-hidden="true"
       >
         Shift happens.
       </p>
 
-      <div className="hero-card absolute right-[5%] bottom-[4%] left-[5%] bg-black p-5 shadow-[9px_9px_0_0_#fdf6da] sm:bottom-[7%] sm:left-auto sm:w-[min(320px,40%)] sm:p-7">
-        <p className="label-mono text-xs text-volt sm:text-sm">Save the date</p>
+      <div className="hero-card absolute right-[5%] bottom-[4%] left-[5%] bg-black p-5 shadow-[9px_9px_0_0_#ffffff] sm:bottom-[7%] sm:left-auto sm:w-[min(320px,40%)] sm:p-7">
+        <p className="label-mono text-xs text-ted sm:text-sm">Save the date</p>
         <p className="mt-3 text-[clamp(1.9rem,4vw,2.4rem)] leading-none tracking-[-0.02em] text-white sm:mt-4">{EVENT.dateSpaced}</p>
       </div>
     </section>
@@ -209,7 +208,7 @@ export function Hero({ ready }: { ready: boolean }) {
 }
 
 /**
- * Clean, bold cream slashes leaning toward the CTA; on hover they slide toward it.
+ * Clean, bold white slashes leaning toward the CTA; on hover they slide toward it.
  * The strip's end is cut at the same angle as the slashes.
  */
 function Slashes() {
@@ -221,7 +220,7 @@ function Slashes() {
       <svg className="absolute inset-y-0 -left-16 h-full w-[calc(100%+4rem)] transition-transform duration-700 ease-out motion-safe:group-hover:translate-x-[56px]">
         <defs>
           <pattern id="band-slash" width="56" height="100" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)">
-            <rect width="9" height="100" fill="#fdf6da" />
+            <rect width="9" height="100" fill="#ffffff" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#band-slash)" />
@@ -233,7 +232,7 @@ function Slashes() {
 /** Red "Don't miss the wave" band under the hero. */
 export function WaveBand() {
   return (
-    <a href="#countdown" className="group block border-t-2 border-black/30 bg-ted text-cream transition-colors hover:bg-ted-deep">
+    <a href="#countdown" className="group block border-t-2 border-black/30 bg-ted text-white">
       <Container className="flex items-stretch gap-8">
         <Slashes />
         <span className="flex flex-1 items-center justify-between gap-3 py-7 text-[clamp(1.15rem,2.6vw,1.6rem)] tracking-[-0.02em] uppercase sm:flex-none sm:py-8">

@@ -71,24 +71,20 @@ export function SplitHeadline({
 
 /* ───────────── Decorative ───────────── */
 
-type StickerTone = 'volt' | 'cream'
-
+/** White paper sticker, black ink, hard offset shadow (black by default; pass a shadow class to change it). */
 export function Sticker({
   children,
-  tone = 'volt',
   rotate = -4,
   className,
 }: {
   children: ReactNode
-  tone?: StickerTone
   rotate?: number
   className?: string
 }) {
   return (
     <span
       className={cn(
-        'label-mono inline-flex items-center gap-2 border border-ink px-3.5 py-2 text-[0.625rem] tracking-[0.2em] text-ink shadow-[4px_4px_0_0_#000]',
-        tone === 'volt' ? 'bg-volt' : 'bg-cream',
+        'label-mono inline-flex items-center gap-2 border border-ink bg-white px-3.5 py-2 text-[0.625rem] tracking-[0.2em] text-ink shadow-[4px_4px_0_0_#000]',
         className,
       )}
       style={{ transform: `rotate(${rotate}deg)` }}
@@ -114,7 +110,7 @@ export function XMark({ className, strokeWidth = 14 }: { className?: string; str
  */
 export function TedxX({
   className,
-  color = '#dc0029',
+  color = '#eb0028',
   shadow = '#000',
 }: {
   className?: string

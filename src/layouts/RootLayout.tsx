@@ -12,7 +12,7 @@ export default function RootLayout() {
     <>
       <a
         href="#main"
-        className="label-mono sr-only z-100 bg-volt px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="label-mono sr-only z-100 bg-white px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>

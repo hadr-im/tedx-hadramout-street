@@ -144,7 +144,7 @@ export const TEAM = [
     email: 'aminetouati@aiesec.net',
     phone: '+216 53 679 141',
     icon: 'arrow',
-    badge: 'volt',
+    badge: 'white',
   },
   {
     role: 'Participant Experience Head',
@@ -152,6 +152,6 @@ export const TEAM = [
     email: 'safaziraoui@aiesec.net',
     phone: '+216 21 798 023',
     icon: 'users',
-    badge: 'cream',
+    badge: 'red',
   },
 ] as const

@@ -61,10 +61,10 @@ function smoothPath(pts: Pt[]) {
 }
 
 const STRANDS = [
-  { color: '#dc0029', width: 4, d: smoothPath(strandPoints(0)) },
-  { color: '#f3efe6', width: 3, d: smoothPath(strandPoints((2 * Math.PI) / 3)) },
-  { color: '#dc0029', width: 4, d: smoothPath(strandPoints((4 * Math.PI) / 3)) },
-  { color: '#f3efe6', width: 3, d: smoothPath(strandPoints((5 * Math.PI) / 3)) },
+  { color: '#eb0028', width: 4, d: smoothPath(strandPoints(0)) },
+  { color: '#ffffff', width: 3, d: smoothPath(strandPoints((2 * Math.PI) / 3)) },
+  { color: '#eb0028', width: 4, d: smoothPath(strandPoints((4 * Math.PI) / 3)) },
+  { color: '#ffffff', width: 3, d: smoothPath(strandPoints((5 * Math.PI) / 3)) },
 ]
 
 export function WeavingLines({ className }: { className?: string }) {

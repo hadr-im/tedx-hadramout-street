@@ -16,31 +16,31 @@ const mono = 'font-mono text-xs tracking-[0.18em] uppercase'
  */
 const LOOKS: Record<AgendaItem['type'], { card: string; time: string; tag: string; detail: string }> = {
   talk: {
-    card: 'border border-white/20 bg-black text-bone shadow-[6px_6px_0_0_#dc0029]',
-    time: 'text-muted-ink',
-    tag: 'text-volt',
-    detail: 'text-bone/65',
+    card: 'border border-white/20 bg-black text-white shadow-[6px_6px_0_0_#eb0028]',
+    time: 'text-white/60',
+    tag: 'text-white',
+    detail: 'text-white/65',
   },
   keynote: {
-    card: 'border border-white/20 bg-black text-bone shadow-[6px_6px_0_0_#beff3e]',
-    time: 'text-muted-ink',
-    tag: 'text-volt',
-    detail: 'text-bone/65',
+    card: 'border border-white/20 bg-black text-white shadow-[6px_6px_0_0_#eb0028]',
+    time: 'text-white/60',
+    tag: 'text-ted',
+    detail: 'text-white/65',
   },
   qna: {
-    card: 'border border-white/20 bg-black text-bone shadow-[6px_6px_0_0_#fdf6da]',
-    time: 'text-muted-ink',
-    tag: 'text-cream',
-    detail: 'text-bone/65',
+    card: 'border border-white/20 bg-black text-white shadow-[6px_6px_0_0_#ffffff]',
+    time: 'text-white/60',
+    tag: 'text-white',
+    detail: 'text-white/65',
   },
   ceremony: {
-    card: 'bg-cream text-ink shadow-[6px_6px_0_0_#dc0029]',
+    card: 'bg-white text-ink shadow-[6px_6px_0_0_#eb0028]',
     time: 'text-ink/55',
     tag: 'text-ted',
     detail: 'text-ink/65',
   },
   break: {
-    card: 'bg-ted text-white shadow-[6px_6px_0_0_#fdf6da]',
+    card: 'bg-ted text-white shadow-[6px_6px_0_0_#ffffff]',
     time: 'text-white/75',
     tag: 'text-white',
     detail: 'text-white/75',
@@ -95,20 +95,20 @@ export function Agenda() {
   )
 
   return (
-    <section ref={root} id="agenda" className="relative isolate overflow-hidden border-t border-white/10 bg-ink-2 py-24 sm:py-32">
+    <section ref={root} id="agenda" className="relative isolate overflow-hidden border-t border-white/10 bg-ink py-24 sm:py-32">
       <div className="pointer-events-none absolute inset-0 -z-10 grid-lines" aria-hidden="true" />
 
       <Container>
         <div className="relative">
           <HatchedBand />
-          <p data-reveal className="font-mono text-base tracking-[0.18em] text-muted-ink sm:text-lg">{'//AGENDA'}</p>
-          <SplitHeadline first="One day." second={`${numberWord(talkCount)} talks.`} className="mt-6" firstClassName="text-bone" />
+          <p data-reveal className="font-mono text-base tracking-[0.18em] text-white/60 sm:text-lg">{'//AGENDA'}</p>
+          <SplitHeadline first="One day." second={`${numberWord(talkCount)} talks.`} className="mt-6" firstClassName="text-white" />
         </div>
 
         <div className="mt-10 grid gap-16 border-t border-white/10 pt-12 sm:pt-14 lg:grid-cols-3 lg:gap-8 xl:gap-10">
           {AGENDA.map((part) => (
             <div key={part.part} className="agenda-part">
-              <h3 data-reveal className="border-b border-white/10 pb-5 text-[clamp(1.75rem,2.6vw,2.5rem)] leading-none tracking-[-0.02em] text-bone uppercase">
+              <h3 data-reveal className="border-b border-white/10 pb-5 text-[clamp(1.75rem,2.6vw,2.5rem)] leading-none tracking-[-0.02em] text-white uppercase">
                 {part.part}
               </h3>
 

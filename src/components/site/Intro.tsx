@@ -10,9 +10,9 @@ type IntroProps = {
 }
 
 const WORDS = [
-  { text: 'Ideas.', className: 'text-cream' },
-  { text: 'Voices.', className: 'text-volt' },
-  { text: 'Change.', className: 'text-ted' },
+  { text: 'Ideas.', className: 'text-white' },
+  { text: 'Voices.', className: 'text-ted' },
+  { text: 'Change.', className: 'text-white' },
 ]
 
 /** Radius (in the X's 100-unit viewBox) of the circle that's solid red where the two strokes cross. */
@@ -21,7 +21,7 @@ const X_CORE_RADIUS = 13.5
 /*
  * Intro — "dive into the X".
  *   1 · A loading counter; three words slam in, one after another.
- *   2 · The TEDx X paints on (two heavy strokes, volt shadow); a sticker slaps on.
+ *   2 · The TEDx X paints on (two heavy strokes, white shadow); a sticker slaps on.
  *   3 · The camera dives into the X: its red core grows until it fills the
  *       screen — the same red as the hero canvas, so the hand-off is seamless.
  */
@@ -108,9 +108,9 @@ export function Intro({ onReveal, onDone }: IntroProps) {
       <div className="intro-grid pointer-events-none absolute inset-0 grid-lines" aria-hidden="true" />
 
       {/* Loading counter */}
-      <div className="absolute inset-0 p-5 font-mono text-[0.6875rem] tracking-[0.2em] text-muted-ink uppercase sm:p-8 sm:text-xs">
+      <div className="absolute inset-0 p-5 font-mono text-[0.6875rem] tracking-[0.2em] text-white/60 uppercase sm:p-8 sm:text-xs">
         <p className="intro-meta absolute bottom-5 left-5 sm:bottom-8 sm:left-8">
-          Loading <span ref={counter} className="text-bone tabular-nums">000</span>%
+          Loading <span ref={counter} className="text-white tabular-nums">000</span>%
         </p>
       </div>
 
@@ -129,9 +129,9 @@ export function Intro({ onReveal, onDone }: IntroProps) {
       {/* The X + sticker */}
       <div className="absolute inset-0 grid place-items-center" aria-hidden="true">
         <div className="relative">
-          <TedxX shadow="#beff3e" className="intro-x invisible block w-[56vmin] max-w-[440px] will-change-transform" />
+          <TedxX shadow="#ffffff" className="intro-x invisible block w-[56vmin] max-w-[440px] will-change-transform" />
           <div className="intro-sticker absolute -right-6 -bottom-5 sm:-right-16 sm:-bottom-6">
-            <Sticker rotate={-6} className="px-4 py-2.5 text-[0.6875rem] shadow-[5px_5px_0_0_#dc0029] sm:px-5 sm:py-3 sm:text-sm">
+            <Sticker rotate={-6} className="px-4 py-2.5 text-[0.6875rem] shadow-[5px_5px_0_0_#eb0028] sm:px-5 sm:py-3 sm:text-sm">
               Catch the wave
             </Sticker>
           </div>

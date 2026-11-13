@@ -43,7 +43,7 @@ export function SiteFooter() {
           {/* Brand */}
           <div data-reveal className="col-span-2 sm:col-span-3 xl:col-span-1">
             <Logo size="md" />
-            <p className="mt-5 max-w-[300px] text-sm leading-relaxed text-muted-ink/80">
+            <p className="mt-5 max-w-[300px] text-sm leading-relaxed text-white/50">
               This independent TEDx event is operated under license from TED.
             </p>
           </div>
@@ -57,7 +57,7 @@ export function SiteFooter() {
                     const link = NAV_LINKS.find((l) => l.id === id)
                     return (
                       <li key={id}>
-                        <a href={`/#${id}`} className="text-sm text-bone/70 transition-colors hover:text-white">
+                        <a href={`/#${id}`} className="text-sm text-white/70 transition-colors hover:text-white">
                           {link?.label}
                         </a>
                       </li>
@@ -73,24 +73,15 @@ export function SiteFooter() {
             <dl className="space-y-3">
               {EVENT_ROWS.map((row) => (
                 <div key={row.label}>
-                  <dt className="text-xs text-muted-ink">{row.label}</dt>
-                  <dd className="mt-0.5 text-sm text-bone">{row.value}</dd>
+                  <dt className="text-xs text-white/60">{row.label}</dt>
+                  <dd className="mt-0.5 text-sm text-white">{row.value}</dd>
                 </div>
               ))}
             </dl>
           </Column>
 
-          {/* AIESEC + follow */}
+          {/* Follow + back to top */}
           <div data-reveal className="flex flex-col items-start gap-5">
-            <img
-              src="/partners/aiesec.png"
-              alt="AIESEC"
-              width={757}
-              height={205}
-              loading="lazy"
-              decoding="async"
-              className="h-14 w-auto"
-            />
             <div className="flex items-center gap-3">
               <a
                 href={INSTAGRAM_URL}
@@ -105,7 +96,7 @@ export function SiteFooter() {
               <a
                 href="/#top"
                 aria-label="Back to top"
-                className="label-mono inline-flex h-[42px] w-[42px] items-center justify-center gap-3 border border-white/20 text-[0.625rem] whitespace-nowrap text-bone transition-colors hover:border-white/60 sm:w-auto sm:px-5"
+                className="label-mono inline-flex h-[42px] w-[42px] items-center justify-center gap-3 border border-white/20 text-[0.625rem] whitespace-nowrap text-white transition-colors hover:border-white/60 sm:w-auto sm:px-5"
               >
                 <span className="hidden sm:inline">Back to top</span> <ArrowUp className="size-3.5" aria-hidden="true" />
               </a>
