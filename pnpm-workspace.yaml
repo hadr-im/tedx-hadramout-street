@@ -1,0 +1,13 @@
+# Supply-chain hardening
+# Only install package versions that have been public for at least 3 days
+# (most malicious releases are detected and unpublished within hours).
+minimumReleaseAge: 4320
+
+# Refuse to install a version whose publish trust level (provenance / trusted
+# publisher) is lower than previous versions of the same package.
+trustPolicy: no-downgrade
+
+# Fail the install if any dependency wants to run an install script that has
+# not been explicitly reviewed and allowed below.
+strictDepBuilds: true
+onlyBuiltDependencies: []

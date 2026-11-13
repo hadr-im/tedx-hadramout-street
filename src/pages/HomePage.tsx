@@ -1,0 +1,31 @@
+import { useState } from 'react'
+import { About } from '@/components/site/About'
+import { Contact } from '@/components/site/Contact'
+import { Countdown } from '@/components/site/Countdown'
+import { Hero, WaveBand } from '@/components/site/Hero'
+import { Intro } from '@/components/site/Intro'
+import { shouldPlayIntro } from '@/components/site/intro-session'
+import { Agenda } from '@/components/site/Agenda'
+import { Register } from '@/components/site/Register'
+import { Speakers } from '@/components/site/Speakers'
+import { Topics } from '@/components/site/Topics'
+
+export default function HomePage() {
+  const [showIntro, setShowIntro] = useState(shouldPlayIntro)
+  const [heroReady, setHeroReady] = useState(() => !showIntro)
+
+  return (
+    <>
+      {showIntro && <Intro onReveal={() => setHeroReady(true)} onDone={() => setShowIntro(false)} />}
+      <Hero ready={heroReady} />
+      <WaveBand />
+      <About />
+      <Countdown />
+      <Topics />
+      <Speakers />
+      <Agenda />
+      <Register />
+      <Contact />
+    </>
+  )
+}
