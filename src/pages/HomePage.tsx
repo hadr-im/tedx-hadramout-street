@@ -9,6 +9,7 @@ import { Agenda } from '@/components/site/Agenda'
 import { Register } from '@/components/site/Register'
 import { Speakers } from '@/components/site/Speakers'
 import { Topics } from '@/components/site/Topics'
+import { SECTION_VISIBLE } from '@/data/site'
 
 export default function HomePage() {
   const [showIntro, setShowIntro] = useState(shouldPlayIntro)
@@ -22,8 +23,8 @@ export default function HomePage() {
       <About />
       <Countdown />
       <Topics />
-      <Speakers />
-      <Agenda />
+      {SECTION_VISIBLE.speakers && <Speakers />}
+      {SECTION_VISIBLE.agenda && <Agenda />}
       <Register />
       <Contact />
     </>

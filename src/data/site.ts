@@ -16,6 +16,12 @@ export const EVENT = {
 export const INSTAGRAM_URL = 'https://www.instagram.com/'
 export const TEDX_PROGRAM_URL = 'https://www.ted.com/about/programs-initiatives/tedx-program'
 
+/** Sections that are temporarily hidden: not rendered, and left out of the footer links. Set to `true` to bring one back. */
+export const SECTION_VISIBLE = {
+  speakers: false,
+  agenda: false,
+} as const
+
 export const NAV_LINKS = [
   { id: 'about', label: 'What is TEDx' },
   { id: 'countdown', label: 'Countdown' },

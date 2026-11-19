@@ -1,6 +1,6 @@
 import { ArrowUp } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { AGENDA, EVENT, EVENT_DATE, INSTAGRAM_URL, NAV_LINKS } from '@/data/site'
+import { AGENDA, EVENT, EVENT_DATE, INSTAGRAM_URL, NAV_LINKS, SECTION_VISIBLE } from '@/data/site'
 import { Container, InstagramIcon, Logo } from './primitives'
 
 const allItems = AGENDA.flatMap((p) => p.items)
@@ -15,9 +15,10 @@ const DATE_LONG = EVENT_DATE.toLocaleDateString('en-GB', {
 })
 
 type NavId = (typeof NAV_LINKS)[number]['id']
+const isShown = (id: NavId) => SECTION_VISIBLE[id as keyof typeof SECTION_VISIBLE] ?? true
 const LINK_GROUPS: { title: string; ids: NavId[] }[] = [
-  { title: 'Explore', ids: ['about', 'topics', 'speakers', 'agenda'] },
-  { title: 'Quick links', ids: ['countdown', 'register', 'contact'] },
+  { title: 'Explore', ids: (['about', 'topics', 'speakers', 'agenda'] as NavId[]).filter(isShown) },
+  { title: 'Quick links', ids: (['countdown', 'register', 'contact'] as NavId[]).filter(isShown) },
 ]
 
 const EVENT_ROWS = [
