@@ -15,6 +15,10 @@ export const EVENT = {
 // TODO: replace with the official Instagram account URL.
 export const INSTAGRAM_URL = 'https://www.instagram.com/'
 export const TEDX_PROGRAM_URL = 'https://www.ted.com/about/programs-initiatives/tedx-program'
+/** This event's official page on ted.com. */
+export const TEDX_EVENT_URL = 'https://www.ted.com/tedx/events/69151'
+// TODO: replace with the LinkedIn page URL. While empty, the footer shows the LinkedIn button greyed out.
+export const LINKEDIN_URL = ''
 
 /** Sections that are temporarily hidden: not rendered, and left out of the footer links. Set to `true` to bring one back. */
 export const SECTION_VISIBLE = {
@@ -24,10 +28,12 @@ export const SECTION_VISIBLE = {
 
 export const NAV_LINKS = [
   { id: 'about', label: 'What is TEDx' },
+  { id: 'theme', label: 'The theme' },
   { id: 'countdown', label: 'Countdown' },
   { id: 'topics', label: 'Topics' },
   { id: 'speakers', label: 'Speakers' },
   { id: 'agenda', label: 'Agenda' },
+  { id: 'venue', label: 'Venue' },
   { id: 'register', label: 'Register' },
   { id: 'contact', label: 'Contact' },
 ] as const
@@ -36,17 +42,17 @@ export const TOPICS = [
   {
     title: 'AI: The shift has already begun',
     description:
-      'AI is no longer waiting in the future. Explore how it is already changing the way we create, work, learn, and connect.',
+      'Artificial intelligence is no longer a distant possibility: it is already reshaping economies, industries and the way we work, create, communicate and decide. This shift brings new opportunities and hard questions about the future of work and the role of people in it. This topic explores the scale of the transformation, its impact on individuals and societies, and how we can navigate a world increasingly shaped by intelligent technologies.',
   },
   {
     title: 'The power of influence',
     description:
-      'From one voice to an entire culture: a closer look at how influence shapes behavior, sparks movements, and moves communities.',
+      'Influence goes far beyond fame or followers. It lives in the power of an idea, a story, a work of art or a single voice to shape perspectives, challenge beliefs and inspire new ways of thinking. Through acting, comedy, music, content creation and communication, speakers share the journeys that shaped them and inspired others, and show how influence travels across people, cultures and generations to create lasting impact.',
   },
   {
     title: 'Made in Tunisia, made for the world',
     description:
-      'A celebration of Tunisian talent, craft, technology, and ambition—and the local ideas ready to make an impact far beyond our borders.',
+      'International success is within reach of Tunisian talent. In sports, technology, entrepreneurship, science, arts and culture, Tunisians are building remarkable careers on the global stage. This topic celebrates those journeys and the challenges, decisions and turning points behind them, to challenge limiting perceptions and inspire a new generation to think beyond borders.',
   },
 ] as const
 

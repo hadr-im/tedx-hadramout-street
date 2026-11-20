@@ -8,7 +8,10 @@ import { shouldPlayIntro } from '@/components/site/intro-session'
 import { Agenda } from '@/components/site/Agenda'
 import { Register } from '@/components/site/Register'
 import { Speakers } from '@/components/site/Speakers'
+import { Stats } from '@/components/site/Stats'
 import { Topics } from '@/components/site/Topics'
+import { Venue } from '@/components/site/Venue'
+import { WavesOfChange } from '@/components/site/WavesOfChange'
 import { SECTION_VISIBLE } from '@/data/site'
 
 export default function HomePage() {
@@ -21,11 +24,14 @@ export default function HomePage() {
       <Hero ready={heroReady} />
       <WaveBand />
       <About />
+      <WavesOfChange />
       <Countdown />
       <Topics />
       {SECTION_VISIBLE.speakers && <Speakers />}
       {SECTION_VISIBLE.agenda && <Agenda />}
+      <Venue />
       <Register />
+      <Stats />
       <Contact />
     </>
   )

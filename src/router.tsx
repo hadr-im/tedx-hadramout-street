@@ -4,6 +4,12 @@ import ErrorPage from '@/pages/ErrorPage'
 import HomePage from '@/pages/HomePage'
 
 export const router = createBrowserRouter([
+  // Full-screen registration form: outside RootLayout, so no site header/footer.
+  {
+    path: '/register',
+    ErrorBoundary: ErrorPage,
+    lazy: async () => ({ Component: (await import('@/pages/RegisterPage')).default }),
+  },
   {
     path: '/',
     Component: RootLayout,

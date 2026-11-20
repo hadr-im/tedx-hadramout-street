@@ -1,7 +1,28 @@
 import { ArrowUp } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { AGENDA, EVENT, EVENT_DATE, INSTAGRAM_URL, NAV_LINKS, SECTION_VISIBLE } from '@/data/site'
+import {
+  AGENDA,
+  EVENT,
+  EVENT_DATE,
+  INSTAGRAM_URL,
+  LINKEDIN_URL,
+  NAV_LINKS,
+  SECTION_VISIBLE,
+  TEDX_EVENT_URL,
+} from '@/data/site'
 import { Container, InstagramIcon, Logo } from './primitives'
+
+/** Same square for every social / external link: red glyph, white hairline frame. */
+const iconBtn =
+  'grid size-[42px] place-items-center border border-white/20 text-ted transition-colors hover:border-white/60'
+
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4v-11Z" />
+    </svg>
+  )
+}
 
 const allItems = AGENDA.flatMap((p) => p.items)
 const DOORS = allItems[0].time.split(' – ')[0]
@@ -17,7 +38,7 @@ const DATE_LONG = EVENT_DATE.toLocaleDateString('en-GB', {
 type NavId = (typeof NAV_LINKS)[number]['id']
 const isShown = (id: NavId) => SECTION_VISIBLE[id as keyof typeof SECTION_VISIBLE] ?? true
 const LINK_GROUPS: { title: string; ids: NavId[] }[] = [
-  { title: 'Explore', ids: (['about', 'topics', 'speakers', 'agenda'] as NavId[]).filter(isShown) },
+  { title: 'Explore', ids: (['about', 'theme', 'topics', 'speakers', 'agenda', 'venue'] as NavId[]).filter(isShown) },
   { title: 'Quick links', ids: (['countdown', 'register', 'contact'] as NavId[]).filter(isShown) },
 ]
 
@@ -82,17 +103,28 @@ export function SiteFooter() {
           </Column>
 
           {/* Follow + back to top */}
-          <div data-reveal className="flex flex-col items-start gap-5">
+          <div data-reveal className="flex flex-col items-start gap-3">
             <div className="flex items-center gap-3">
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="grid size-[42px] place-items-center border border-white/20 text-white transition-colors hover:border-white/60"
-              >
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={iconBtn}>
                 <InstagramIcon className="size-4" />
               </a>
+              {LINKEDIN_URL ? (
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={iconBtn}>
+                  <LinkedInIcon className="size-4" />
+                </a>
+              ) : (
+                // No page yet: same look, but not a link.
+                <span aria-label="LinkedIn (coming soon)" title="LinkedIn: coming soon" role="img" className={iconBtn}>
+                  <LinkedInIcon className="size-4" />
+                </span>
+              )}
+              <a href={TEDX_EVENT_URL} target="_blank" rel="noopener noreferrer" aria-label="Our event page on ted.com" className={iconBtn}>
+                <span className="font-logo text-[0.6875rem] leading-none font-black tracking-[-0.04em]" aria-hidden="true">
+                  TED<sup className="text-[0.65em]">x</sup>
+                </span>
+              </a>
+            </div>
+            <div className="flex items-center gap-3">
               {/* Square icon button on phones (sits next to Instagram); labelled from sm up */}
               <a
                 href="/#top"

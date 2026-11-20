@@ -40,13 +40,16 @@ export function About() {
               <article data-reveal className="flex -rotate-[1.4deg] flex-col gap-4 border-2 border-ink bg-white p-6 shadow-[6px_6px_0_0_#000] sm:gap-5 sm:p-8 lg:p-10">
                 <h3 className="text-[clamp(2.25rem,4.6vw,3.75rem)] leading-none tracking-[-0.03em] text-ted">TED</h3>
                 <p className="max-w-[46ch] text-base leading-relaxed text-ink/75 sm:text-lg">
-                  A global platform where powerful ideas are shared through concise talks.
+                  A global platform where powerful ideas are shared through concise talks. Since 1984, TED Talks on
+                  science, technology, culture and more have reached millions of people, in over 100 languages.
                 </p>
               </article>
               <article data-reveal className="flex rotate-[1.4deg] flex-col gap-4 border-2 border-ink bg-ink p-6 shadow-[6px_6px_0_0_#eb0028] sm:gap-5 sm:p-8 lg:p-10">
                 <h3 className="text-[clamp(2.25rem,4.6vw,3.75rem)] leading-none tracking-[-0.03em] text-ted">TEDx</h3>
                 <p className="max-w-[46ch] text-base leading-relaxed text-white/75 sm:text-lg">
-                  A locally organized event bringing the TED experience into our community.
+                  A locally organized event bringing the TED experience into our community. Live speakers and TED Talk
+                  videos come together to spark real conversations and connections, organized independently under a free
+                  license from TED.
                 </p>
               </article>
             </div>

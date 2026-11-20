@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { useId, useRef } from 'react'
+import { Link } from 'react-router'
 import { AGENDA, EVENT, EVENT_DATE } from '@/data/site'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { HatchedBand } from './HatchedBand'
@@ -247,12 +248,12 @@ export function Register() {
                       first served.
                     </p>
                   </div>
-                  <a
-                    href="#contact"
+                  <Link
+                    to="/register"
                     className="ticket-tear inline-flex h-13 items-center gap-3 self-start bg-ink px-6 font-mono text-xs tracking-[0.18em] text-white uppercase shadow-[5px_5px_0_0_#eb0028] sm:px-7 sm:text-sm"
                   >
                     Get your ticket <ArrowRight className="size-4" aria-hidden="true" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

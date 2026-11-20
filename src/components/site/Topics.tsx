@@ -5,6 +5,34 @@ import { cn } from '@/lib/utils'
 import { HatchedBand } from './HatchedBand'
 import { Container, SplitHeadline } from './primitives'
 
+/** One photo per topic, by index in TOPICS. Shown in black & white; credits in public/images/CREDITS.md. */
+const TOPIC_IMAGES: { src: string; alt: string }[] = [
+  {
+    src: '/images/topic-ai.webp',
+    alt: "A child's finger touching the fingertip of a white robotic hand",
+  },
+  {
+    src: '/images/topic-influence.webp',
+    alt: 'A speaker with a microphone, seen from behind, facing a crowd holding up their phone lights',
+  },
+  {
+    src: '/images/topic-tunisia.webp',
+    alt: 'Sidi Bou Said, Tunisia: a white dome and a palm tree above the Mediterranean',
+  },
+]
+
+/** Warm the cache for the other topics' photos so switching topic is instant. */
+let topicImagesPreloaded = false
+function preloadTopicImages() {
+  if (topicImagesPreloaded) return
+  topicImagesPreloaded = true
+  for (const { src } of TOPIC_IMAGES) {
+    const img = new Image()
+    img.decoding = 'async'
+    img.src = src
+  }
+}
+
 /** Selected-card styles alternate TED red / white. */
 function selectedStyle(i: number) {
   return i % 2 === 1
@@ -15,6 +43,7 @@ function selectedStyle(i: number) {
 export function Topics() {
   const [active, setActive] = useState(0)
   const topic = TOPICS[active]
+  const image = TOPIC_IMAGES[active]
 
   return (
     <section id="topics" className="relative isolate overflow-hidden border-t border-white/10 bg-ink py-24 sm:py-32">
@@ -67,9 +96,43 @@ export function Topics() {
 
         {/* Selected topic */}
         <div id="topic-panel" data-reveal className="mt-10 border border-white/20 bg-black p-6 sm:p-10 lg:p-14" aria-live="polite">
-          <div key={active} className="animate-panel grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16">
-            <h3 className="text-[clamp(2.3rem,5vw,5rem)] leading-[0.96] tracking-[-0.03em] text-white uppercase">{topic.title}</h3>
-            <p className="text-[clamp(1rem,1.1vw,1.2rem)] leading-[1.75] text-white/75">{topic.description}</p>
+          {/* Title + description on the left, the topic's photo top-right */}
+          <div
+            key={active}
+            className="animate-panel grid items-start gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-14 xl:gap-20"
+          >
+            <div className="flex min-w-0 flex-col gap-6 sm:gap-8">
+              <h3 className="text-[clamp(2rem,4.2vw,4.25rem)] leading-[0.96] tracking-[-0.03em] break-words text-white uppercase">
+                {topic.title}
+              </h3>
+              <p className="text-[clamp(1rem,1.1vw,1.2rem)] leading-[1.75] text-white/75">{topic.description}</p>
+            </div>
+            {image && (
+              <figure className="relative mr-2 mb-2 w-full max-w-[320px] sm:mr-3 sm:mb-3 sm:max-w-[360px] lg:max-w-[400px] lg:justify-self-end">
+                <div
+                  className={cn(
+                    'group relative isolate overflow-hidden border-2 border-white bg-white/5 shadow-[6px_6px_0_0_#eb0028] sm:shadow-[8px_8px_0_0_#eb0028]',
+                    active % 2 === 1 ? 'rotate-[1deg]' : '-rotate-[1deg]',
+                  )}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    width={1200}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                    onLoad={preloadTopicImages}
+                    className="aspect-3/2 w-full object-cover brightness-95 contrast-125 grayscale motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out-expo motion-safe:group-hover:scale-[1.04]"
+                  />
+                  {/* Hover: multiply with TED red = a red / black duotone */}
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-ted opacity-0 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                </div>
+              </figure>
+            )}
           </div>
         </div>
       </Container>
