@@ -9,7 +9,7 @@ import { Container, Logo, SplitHeadline } from './primitives'
 const allItems = AGENDA.flatMap((p) => p.items)
 const DOORS = allItems[0].time.split(' – ')[0]
 const ENDS = allItems[allItems.length - 1].time.split(' – ').at(-1) ?? ''
-const TALKS = String(allItems.filter((i) => i.type === 'talk').length).padStart(2, '0')
+const TALKS = String(EVENT.talks).padStart(2, '0')
 const WEEKDAY = EVENT_DATE.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'Africa/Tunis' })
 
 const TICKET_NO = '0001'
@@ -19,8 +19,9 @@ const DETAILS = [
   { label: 'Date', value: `${WEEKDAY} ${EVENT.dateLabel}` },
   { label: 'Doors', value: DOORS },
   { label: 'Ends', value: ENDS },
-  { label: 'Where', value: EVENT.country },
+  { label: 'Where', value: EVENT.city },
   { label: 'Talks', value: TALKS },
+  { label: 'Price', value: EVENT.ticketPrice },
 ]
 
 /** Decorative barcode, generated deterministically from the ticket code. */

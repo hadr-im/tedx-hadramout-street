@@ -9,6 +9,12 @@ export const EVENT = {
   dateSpaced: '12 - 12 - 2026',
   dateShort: '12 - 12 - 26',
   country: 'Tunisia',
+  venue: 'Hotel Orient Palace',
+  city: 'Sousse',
+  ticketPrice: '10 DT',
+  /** Number of talks shown on the ticket. */
+  talks: 7,
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Orient+Palace+Sousse',
   year: '2026',
 }
 
@@ -22,7 +28,7 @@ export const LINKEDIN_URL = ''
 
 /** Sections that are temporarily hidden: not rendered, and left out of the footer links. Set to `true` to bring one back. */
 export const SECTION_VISIBLE = {
-  speakers: false,
+  speakers: true,
   agenda: false,
 } as const
 

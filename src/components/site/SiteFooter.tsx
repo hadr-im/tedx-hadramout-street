@@ -45,7 +45,7 @@ const LINK_GROUPS: { title: string; ids: NavId[] }[] = [
 const EVENT_ROWS = [
   { label: 'Date', value: DATE_LONG },
   { label: 'Time', value: `${DOORS} – ${ENDS}` },
-  { label: 'Venue', value: EVENT.country },
+  { label: 'Venue', value: `${EVENT.venue}, ${EVENT.city}` },
 ]
 
 function Column({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
