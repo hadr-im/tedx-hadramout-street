@@ -75,25 +75,25 @@ export type SpeakerGroup = (typeof SPEAKER_GROUPS)[number]['key']
 // Placeholder line-up until names are announced — replace `name` and `role` (job title) and add a `photo` per person.
 export const SPEAKERS: {
   name: string
+  /** Role / speciality. Leave empty until confirmed: the card then shows the name only. */
   role: string
-  group: SpeakerGroup
-  /** Optional cut-out photo (transparent PNG/WebP), e.g. '/speakers/jane-doe.png' in /public/speakers. */
+  /** Topic (or 'moderators'). While any speaker has none, the section shows one grid instead of the topic switcher. */
+  group?: SpeakerGroup
+  /** Cut-out photo (transparent WebP/PNG) in /public/speakers. */
   photo?: string
+  /** 'cover' for photos cut off at the sides: the photo then spans the card's full width. */
+  photoFit?: 'contain' | 'cover'
+  /** Zoom into a full-body photo (e.g. 1.25): the head stays in place, the legs run off the bottom. */
+  photoZoom?: number
 }[] = [
-  { name: 'Speaker 01', role: 'Job title', group: 'ai' },
-  { name: 'Speaker 02', role: 'Job title', group: 'ai' },
-  { name: 'Speaker 03', role: 'Job title', group: 'ai' },
-  { name: 'Speaker 04', role: 'Job title', group: 'ai' },
-  { name: 'Speaker 05', role: 'Job title', group: 'influence' },
-  { name: 'Speaker 06', role: 'Job title', group: 'influence' },
-  { name: 'Speaker 07', role: 'Job title', group: 'influence' },
-  { name: 'Speaker 08', role: 'Job title', group: 'influence' },
-  { name: 'Speaker 09', role: 'Job title', group: 'tunisia' },
-  { name: 'Speaker 10', role: 'Job title', group: 'tunisia' },
-  { name: 'Speaker 11', role: 'Job title', group: 'tunisia' },
-  { name: 'Speaker 12', role: 'Job title', group: 'tunisia' },
-  { name: 'Moderator 01', role: 'Moderator', group: 'moderators' },
-  { name: 'Moderator 02', role: 'Moderator', group: 'moderators' },
+  { name: 'Achref Kacem', role: 'Senior process excellence specialist', photo: '/speakers/achref-kacem.webp', photoFit: 'cover' },
+  { name: 'Bassem Sayadi', role: 'Gaming columnist & content creator', photo: '/speakers/bassem-sayadi.webp', photoZoom: 1.3 },
+  { name: 'Ghanem Zrelli', role: 'Actor', photo: '/speakers/ghanem-zrelli.webp' },
+  { name: 'Jun Garza', role: 'Content creator & pastry shop manager', photo: '/speakers/jun-garza.webp' },
+  { name: 'Mohamed Taher Dridi', role: 'Actor & producer', photo: '/speakers/mohamed-taher-dridi.webp', photoZoom: 1.3 },
+  { name: 'Nesrine Ben Salah', role: 'PhD, AI adoption & governance consultant', photo: '/speakers/nesrine-ben-salah.webp' },
+  { name: 'Nidhal Yahyaoui', role: 'Singer, composer & music researcher', photo: '/speakers/nidhal-yahyaoui.webp' },
+  { name: 'Zied Guiga', role: 'Entrepreneur, co-founder of Wallys Cars', photo: '/speakers/zied-guiga.webp' },
 ]
 
 export type AgendaItem = {
