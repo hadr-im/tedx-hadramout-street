@@ -29,7 +29,7 @@ export const LINKEDIN_URL = ''
 /** Sections that are temporarily hidden: not rendered, and left out of the footer links. Set to `true` to bring one back. */
 export const SECTION_VISIBLE = {
   speakers: true,
-  agenda: false,
+  agenda: true,
 } as const
 
 export const NAV_LINKS = [
@@ -38,9 +38,10 @@ export const NAV_LINKS = [
   { id: 'countdown', label: 'Countdown' },
   { id: 'topics', label: 'Topics' },
   { id: 'speakers', label: 'Speakers' },
-  { id: 'agenda', label: 'Agenda' },
   { id: 'venue', label: 'Venue' },
+  { id: 'agenda', label: 'Agenda' },
   { id: 'register', label: 'Register' },
+  { id: 'partners', label: 'Partners' },
   { id: 'contact', label: 'Contact' },
 ] as const
 
@@ -88,11 +89,11 @@ export const SPEAKERS: {
 }[] = [
   { name: 'Achref Kacem', role: 'Senior process excellence specialist', photo: '/speakers/achref-kacem.webp', photoFit: 'cover' },
   { name: 'Bassem Sayadi', role: 'Gaming columnist & content creator', photo: '/speakers/bassem-sayadi.webp', photoZoom: 1.3 },
-  { name: 'Ghanem Zrelli', role: 'Actor', photo: '/speakers/ghanem-zrelli.webp' },
   { name: 'Jun Garza', role: 'Content creator & pastry shop manager', photo: '/speakers/jun-garza.webp' },
   { name: 'Mohamed Taher Dridi', role: 'Actor & producer', photo: '/speakers/mohamed-taher-dridi.webp', photoZoom: 1.3 },
   { name: 'Nesrine Ben Salah', role: 'PhD, AI adoption & governance consultant', photo: '/speakers/nesrine-ben-salah.webp' },
   { name: 'Nidhal Yahyaoui', role: 'Singer, composer & music researcher', photo: '/speakers/nidhal-yahyaoui.webp' },
+  { name: 'Zayneb Gueddiche', role: 'Media presenter, content creator & podcast host', photo: '/speakers/zayneb-gueddiche.webp' },
   { name: 'Zied Guiga', role: 'Entrepreneur, co-founder of Wallys Cars', photo: '/speakers/zied-guiga.webp' },
 ]
 
@@ -104,45 +105,82 @@ export type AgendaItem = {
   detail?: string
 }
 
-// Draft agenda — replace placeholders (speakers, partners) and adjust timings as they are confirmed.
+// Event agenda. Each talk slot is 30 min: a 20 min talk followed by 10 min of Q&A.
 export const AGENDA: { part: string; range: string; items: AgendaItem[] }[] = [
   {
     part: 'Morning',
-    range: '08:30 — 12:45',
+    range: '09:00 — 11:45',
     items: [
-      { time: '08:30 – 10:30', type: 'ceremony', title: 'Check-in' },
-      { time: '10:30 – 11:20', type: 'ceremony', title: 'Opening ceremony' },
-      { time: '11:20 – 11:35', type: 'keynote', title: 'Keynote', detail: 'Partner' },
-      { time: '11:35 – 11:55', type: 'talk', title: 'Talk 01', detail: 'Speaker 01' },
-      { time: '11:55 – 12:05', type: 'qna', title: 'Q&A space' },
-      { time: '12:05 – 12:25', type: 'talk', title: 'Talk 02', detail: 'Speaker 02' },
-      { time: '12:25 – 12:40', type: 'qna', title: 'Q&A space' },
-      { time: '12:40 – 12:45', type: 'keynote', title: 'Keynote', detail: 'Partner' },
+      { time: '09:00 – 10:00', type: 'ceremony', title: 'Check-in', detail: 'Registration' },
+      { time: '10:00 – 10:30', type: 'ceremony', title: 'Opening ceremony' },
+      { time: '10:30 – 11:00', type: 'talk', title: 'Talk 01', detail: 'Nesrine Ben Salah' },
+      { time: '11:00 – 11:30', type: 'talk', title: 'Talk 02', detail: 'Achref Kacem' },
+      { time: '11:30 – 11:45', type: 'break', title: 'Break' },
     ],
   },
   {
     part: 'Midday',
-    range: '12:45 — 14:35',
+    range: '11:45 — 13:45',
     items: [
-      { time: '12:45 – 13:05', type: 'break', title: 'Break' },
-      { time: '13:05 – 13:10', type: 'keynote', title: 'Keynote', detail: 'Partner' },
-      { time: '13:10 – 13:30', type: 'talk', title: 'Talk 03', detail: 'Speaker 03' },
-      { time: '13:30 – 13:45', type: 'qna', title: 'Q&A space' },
-      { time: '13:50 – 13:55', type: 'keynote', title: 'Keynote', detail: 'Partner' },
-      { time: '13:55 – 14:15', type: 'talk', title: 'Talk 04', detail: 'Speaker 04' },
-      { time: '14:15 – 14:25', type: 'qna', title: 'Q&A space' },
-      { time: '14:25 – 14:35', type: 'keynote', title: 'Keynote', detail: 'Partner' },
+      { time: '11:45 – 12:00', type: 'keynote', title: 'Keynote', detail: 'Partner' },
+      { time: '12:00 – 12:30', type: 'talk', title: 'Talk 03', detail: 'Zied Guiga' },
+      { time: '12:30 – 13:00', type: 'talk', title: 'Talk 04', detail: 'Nidhal Yahyaoui' },
+      { time: '13:00 – 13:45', type: 'break', title: 'Break' },
     ],
   },
   {
     part: 'Afternoon',
-    range: '14:35 — 16:00',
+    range: '13:45 — 16:15',
     items: [
-      { time: '14:35 – 15:15', type: 'break', title: 'Break' },
-      { time: '15:15 – 15:20', type: 'keynote', title: 'Keynote', detail: 'Partner' },
-      { time: '15:20 – 15:40', type: 'talk', title: 'Talk 05', detail: 'Speaker 05' },
-      { time: '15:40 – 15:55', type: 'qna', title: 'Q&A space' },
-      { time: '16:00', type: 'ceremony', title: 'Closing ceremony' },
+      { time: '13:45 – 14:15', type: 'talk', title: 'Talk 05', detail: 'Bassem Sayadi' },
+      { time: '14:15 – 14:45', type: 'talk', title: 'Talk 06', detail: 'Zayneb Gueddiche' },
+      { time: '14:45 – 15:00', type: 'keynote', title: 'Keynote', detail: 'Partner' },
+      { time: '15:00 – 15:30', type: 'talk', title: 'Talk 07', detail: 'Mohamed Taher Dridi' },
+      { time: '15:30 – 16:00', type: 'talk', title: 'Talk 08', detail: 'Jun Garza' },
+      { time: '16:00 – 16:15', type: 'ceremony', title: 'Closing ceremony' },
+    ],
+  },
+]
+
+/** Partners by tier. Logos live in /public/partners (cropped from src/assets/partners). */
+export const PARTNERS: { tier: string; size: 'lg' | 'md' | 'sm'; logos: { name: string; logo: string }[] }[] = [
+  {
+    tier: 'Platinum investors',
+    size: 'lg',
+    logos: [
+      { name: 'GFI University & Polytechnique Sousse', logo: '/partners/gfi-polytechnique.webp' },
+      { name: 'AIESEC', logo: '/partners/aiesec.webp' },
+    ],
+  },
+  {
+    tier: 'Premium partners',
+    size: 'md',
+    logos: [
+      { name: 'Revo', logo: '/partners/revo.webp' },
+      { name: 'Harvest Group', logo: '/partners/harvest-group.webp' },
+      { name: 'Attijari bank', logo: '/partners/attijari-bank.webp' },
+      { name: 'Ki Com & Events', logo: '/partners/ki-com-events.webp' },
+    ],
+  },
+  {
+    tier: 'Silver partners',
+    size: 'sm',
+    logos: [
+      { name: 'Tawem.com', logo: '/partners/tawem.webp' },
+      { name: 'Assurances Maghrebia, Agence Nouri Guen', logo: '/partners/assurances-maghrebia.webp' },
+      { name: 'Zedni Center', logo: '/partners/zedni-center.webp' },
+      { name: 'ilZan9a', logo: '/partners/ilzanqa.webp' },
+      { name: 'Mobystore', logo: '/partners/mobystore.webp' },
+      { name: 'Idées Impression Décor', logo: '/partners/idees-impression-decor.webp' },
+      { name: 'Fricasseria', logo: '/partners/fricasseria.webp' },
+      { name: 'MAD', logo: '/partners/mad.webp' },
+      { name: 'Jawhara FM', logo: '/partners/jawhara-fm.webp' },
+      { name: 'Idhaat Ech-Chabab', logo: '/partners/idhaat-chabab.webp' },
+      { name: 'RadioMed', logo: '/partners/radiomed.webp' },
+      { name: 'Golden Chips', logo: '/partners/golden-chips.webp' },
+      { name: 'FM', logo: '/partners/fm.webp' },
+      { name: 'Dima', logo: '/partners/dima.webp' },
+      { name: 'Wael Mansouri', logo: '/partners/wael-mansouri.webp' },
     ],
   },
 ]

@@ -39,7 +39,7 @@ type NavId = (typeof NAV_LINKS)[number]['id']
 const isShown = (id: NavId) => SECTION_VISIBLE[id as keyof typeof SECTION_VISIBLE] ?? true
 const LINK_GROUPS: { title: string; ids: NavId[] }[] = [
   { title: 'Explore', ids: (['about', 'theme', 'topics', 'speakers', 'agenda', 'venue'] as NavId[]).filter(isShown) },
-  { title: 'Quick links', ids: (['countdown', 'register', 'contact'] as NavId[]).filter(isShown) },
+  { title: 'Quick links', ids: (['countdown', 'register', 'partners', 'contact'] as NavId[]).filter(isShown) },
 ]
 
 const EVENT_ROWS = [

@@ -79,13 +79,13 @@ export function SiteHeader() {
   return (
     <header ref={root} className="fixed inset-x-0 top-0 z-50 h-(--header-h) border-b border-white/10 bg-black">
       {/* Three columns: logo left, section links centred, Register right */}
-      <Container className="flex h-full items-center justify-between gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+      <Container className="flex h-full items-center justify-between gap-6 xl:grid xl:grid-cols-[1fr_auto_1fr]">
         <a href="/#top" className="nav-item block justify-self-start" aria-label="TEDx Hadramout Street — back to top">
           <Logo size="xs" />
         </a>
 
-        {/* Section links: desktop only — on smaller screens the bar keeps just the logo and Register */}
-        <nav aria-label="Primary" className="hidden lg:block">
+        {/* Section links: wide screens only (1280px+) — below that the bar keeps just the logo and Register */}
+        <nav aria-label="Primary" className="hidden xl:block">
             <ul className="flex items-center gap-5 xl:gap-9">
               {LINKS.map((link) => (
                 <li key={link.id} className="nav-item">
@@ -114,7 +114,7 @@ export function SiteHeader() {
 
         <Link
             to="/register"
-            className="nav-item inline-flex lg:col-start-3 lg:justify-self-end h-10 items-center gap-2.5 bg-ted px-5 font-mono text-xs tracking-[0.18em] text-white uppercase transition-colors hover:bg-white hover:text-ted"
+            className="nav-item inline-flex xl:col-start-3 xl:justify-self-end h-10 items-center gap-2.5 bg-ted px-5 font-mono text-xs tracking-[0.18em] text-white uppercase transition-colors hover:bg-white hover:text-ted"
           >
             Register <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>

@@ -6,6 +6,7 @@ import { Hero, WaveBand } from '@/components/site/Hero'
 import { Intro } from '@/components/site/Intro'
 import { shouldPlayIntro } from '@/components/site/intro-session'
 import { Agenda } from '@/components/site/Agenda'
+import { Partners } from '@/components/site/Partners'
 import { Register } from '@/components/site/Register'
 import { Speakers } from '@/components/site/Speakers'
 import { Stats } from '@/components/site/Stats'
@@ -28,10 +29,11 @@ export default function HomePage() {
       <Countdown />
       <Topics />
       {SECTION_VISIBLE.speakers && <Speakers />}
-      {SECTION_VISIBLE.agenda && <Agenda />}
       <Venue />
+      {SECTION_VISIBLE.agenda && <Agenda />}
       <Register />
       <Stats />
+      <Partners />
       <Contact />
     </>
   )
